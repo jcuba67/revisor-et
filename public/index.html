@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>REVISOR-ET – Áreas Verdes y Plazas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-brand">
+      <div class="header-logo">RE</div>
+      <div>
+        <div class="header-title">REVISOR-ET</div>
+        <div class="header-sub">Selecciona el tipo de proyecto — Región Ica, Perú</div>
+      </div>
+    </div>
+    <div class="header-norm">
+      Directiva N° 007-2025-OECE-CD · Directiva N° 003-2025-OECE-CD · Ley 32069 · RNE aplicable
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ── Tab Navigation ── -->
+  <div class="tab-nav">
+    <button class="tab-btn active" id="tab-et" onclick="switchTab('et')">Revisor ET</button>
+    <button class="tab-btn" id="tab-bases" onclick="switchTab('bases')">Revisor Bases</button>
+    <button class="tab-btn" id="tab-compatibilidad" onclick="switchTab('compatibilidad')">Compatibilidad de Obra</button> 
+  </div>
+
+  <!-- ── Panel: Revisor ET ── -->
+  <div id="panel-et" class="tab-panel">
+
+  <!-- ── Tipo de Proyecto ── -->
+  <section class="card" id="sec-tipo">
+    <h2 class="card-title">Tipo de Proyecto</h2>
+    <p class="card-hint">Selecciona el tipo de proyecto para aplicar el marco normativo correspondiente.</p>
+    <div class="tipo-grid">
+      <button class="tipo-btn" data-tipo="areas_verdes" onclick="selectTipo('areas_verdes')">
+        <span class="tipo-icono t-av">AV</span>
+        <div class="tipo-info">
+          <div class="tipo-nombre">Áreas Verdes y Plazas</div>
+          <div class="tipo-normas">RNE CE.030 · A.120 · NTP 900.058</div>
+        </div>
+      </button>
+      <button class="tipo-btn" data-tipo="vial" onclick="selectTipo('vial')">
+        <span class="tipo-icono t-vi">VI</span>
+        <div class="tipo-info">
+          <div class="tipo-nombre">Pavimentación y Vías</div>
+          <div class="tipo-normas">DG-2018 · EG-2013 · CE.010</div>
+        </div>
+      </button>
+      <button class="tipo-btn" data-tipo="saneamiento" onclick="selectTipo('saneamiento')">
+        <span class="tipo-icono t-sa">SA</span>
+        <div class="tipo-info">
+          <div class="tipo-nombre">Saneamiento (Agua y Alcantarillado)</div>
+          <div class="tipo-normas">OS.010 · OS.050 · OS.070 · OS.090</div>
+        </div>
+      </button>
+      <button class="tipo-btn" data-tipo="edificaciones" onclick="selectTipo('edificaciones')">
+        <span class="tipo-icono t-ed">ED</span>
+        <div class="tipo-info">
+          <div class="tipo-nombre">Edificaciones (Colegios, Postas, Locales)</div>
+          <div class="tipo-normas">E.020 · E.030 · E.060 · A.040</div>
+        </div>
+      </button>
+      <button class="tipo-btn" data-tipo="electrico" onclick="selectTipo('electrico')">
+        <span class="tipo-icono t-el">EL</span>
+        <div class="tipo-info">
+          <div class="tipo-nombre">Eléctrico (Redes MT/BT, Alumbrado)</div>
+          <div class="tipo-normas">CNE · DGE · R.M. 175-2008-MEM</div>
+        </div>
+      </button>
+      <button class="tipo-btn" data-tipo="otro" onclick="selectTipo('otro')">
+        <span class="tipo-icono t-ot">OT</span>
+        <div class="tipo-info">
+          <div class="tipo-nombre">Otro (Genérico)</div>
+          <div class="tipo-normas">Directiva 007-2025-OECE-CD · Ley 32069</div>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <!-- ── Información del Proyecto ── -->
+  <section class="card" id="sec-proyecto">
+    <h2 class="card-title">Información del Proyecto</h2>
+    <div class="project-fields">
+      <div class="field">
+        <label for="proyecto">Nombre del Proyecto</label>
+        <input type="text" id="proyecto" placeholder="Ej: Mejoramiento de la Plaza Principal del distrito de Santiago">
+      </div>
+      <div class="field">
+        <label for="ubicacion">Ubicación</label>
+        <input type="text" id="ubicacion" placeholder="Ej: Santiago, Ica, Ica">
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Grupos de Documentos ── -->
+  <section class="card" id="sec-docs">
+    <h2 class="card-title">Documentos del Expediente Técnico</h2>
+    <p class="card-hint">Arrastra archivos PDF, DOCX o XLSX a cada grupo, o haz clic para seleccionar.</p>
+
+    <div class="groups-grid">
+
+      <div class="group-card extraction" data-grupo="RESUMEN_ET">
+        <div class="group-header">
+          <span class="group-icon resumen">RE</span>
+          <div>
+            <div class="group-label">Resumen del Expediente</div>
+            <div class="group-sub">RESUMEN_ET — Extracción de datos</div>
+          </div>
+          <span class="group-badge" id="badge-RESUMEN_ET">0 archivos</span>
+        </div>
+        <div class="drop-zone" id="zone-RESUMEN_ET">
+          <div class="drop-icon">+</div>
+          <div class="drop-text">Carátula, Memoria, Presupuesto resumen</div>
+          <div class="drop-hint">PDF · DOCX · XLSX</div>
+        </div>
+        <ul class="file-list" id="files-RESUMEN_ET"></ul>
+        <div class="group-status" id="status-RESUMEN_ET"></div>
+      </div>
+
+      <div class="group-card" data-grupo="EETT">
+        <div class="group-header">
+          <span class="group-icon">EE</span>
+          <div>
+            <div class="group-label">Especificaciones Técnicas</div>
+            <div class="group-sub">EETT</div>
+          </div>
+          <span class="group-badge" id="badge-EETT">0 archivos</span>
+        </div>
+        <div class="drop-zone" id="zone-EETT">
+          <div class="drop-icon">+</div>
+          <div class="drop-text">Soltar archivos aquí</div>
+          <div class="drop-hint">PDF · DOCX · XLSX</div>
+        </div>
+        <ul class="file-list" id="files-EETT"></ul>
+        <div class="group-status" id="status-EETT"></div>
+      </div>
+
+      <div class="group-card" data-grupo="MEMORIA">
+        <div class="group-header">
+          <span class="group-icon">MD</span>
+          <div>
+            <div class="group-label">Memoria Descriptiva</div>
+            <div class="group-sub">MEMORIA</div>
+          </div>
+          <span class="group-badge" id="badge-MEMORIA">0 archivos</span>
+        </div>
+        <div class="drop-zone" id="zone-MEMORIA">
+          <div class="drop-icon">+</div>
+          <div class="drop-text">Soltar archivos aquí</div>
+          <div class="drop-hint">PDF · DOCX · XLSX</div>
+        </div>
+        <ul class="file-list" id="files-MEMORIA"></ul>
+        <div class="group-status" id="status-MEMORIA"></div>
+      </div>
+
+      <div class="group-card" data-grupo="PRESUPUESTO">
+        <div class="group-header">
+          <span class="group-icon">PR</span>
+          <div>
+            <div class="group-label">Presupuesto y APUs</div>
+            <div class="group-sub">PRESUPUESTO</div>
+          </div>
+          <span class="group-badge" id="badge-PRESUPUESTO">0 archivos</span>
+        </div>
+        <div class="drop-zone" id="zone-PRESUPUESTO">
+          <div class="drop-icon">+</div>
+          <div class="drop-text">Soltar archivos aquí</div>
+          <div class="drop-hint">PDF · DOCX · XLSX</div>
+        </div>
+        <ul class="file-list" id="files-PRESUPUESTO"></ul>
+        <div class="group-status" id="status-PRESUPUESTO"></div>
+      </div>
+
+      <div class="group-card" data-grupo="METRADOS">
+        <div class="group-header">
+          <span class="group-icon">MT</span>
+          <div>
+            <div class="group-label">Metrados</div>
+            <div class="group-sub">METRADOS</div>
+          </div>
+          <span class="group-badge" id="badge-METRADOS">0 archivos</span>
+        </div>
+        <div class="drop-zone" id="zone-METRADOS">
+          <div class="drop-icon">+</div>
+          <div class="drop-text">Soltar archivos aquí</div>
+          <div class="drop-hint">PDF · DOCX · XLSX</div>
+        </div>
+        <ul class="file-list" id="files-METRADOS"></ul>
+        <div class="group-status" id="status-METRADOS"></div>
+      </div>
+
+      <div class="group-card" data-grupo="ESTUDIOS">
+        <div class="group-header">
+          <span class="group-icon">ES</span>
+          <div>
+            <div class="group-label">Estudios de Ingeniería</div>
+            <div class="group-sub">ESTUDIOS</div>
+          </div>
+          <span class="group-badge" id="badge-ESTUDIOS">0 archivos</span>
+        </div>
+        <div class="drop-zone" id="zone-ESTUDIOS">
+          <div class="drop-icon">+</div>
+          <div class="drop-text">Soltar archivos aquí</div>
+          <div class="drop-hint">PDF · DOCX · XLSX</div>
+        </div>
+        <ul class="file-list" id="files-ESTUDIOS"></ul>
+        <div class="group-status" id="status-ESTUDIOS"></div>
+      </div>
+
+      <div class="group-card" data-grupo="PLANOS">
+        <div class="group-header">
+          <span class="group-icon">PL</span>
+          <div>
+            <div class="group-label">Planos</div>
+            <div class="group-sub">PLANOS</div>
+          </div>
+          <span class="group-badge" id="badge-PLANOS">0 archivos</span>
+        </div>
+        <div class="drop-zone" id="zone-PLANOS">
+          <div class="drop-icon">+</div>
+          <div class="drop-text">Soltar archivos aquí</div>
+          <div class="drop-hint">PDF · JPG · PNG</div>
+        </div>
+        <ul class="file-list" id="files-PLANOS"></ul>
+        <div class="group-status" id="status-PLANOS"></div>
+      </div>
+
+      <div class="group-card" data-grupo="FORMULA">
+        <div class="group-header">
+          <span class="group-icon">FP</span>
+          <div>
+            <div class="group-label">Fórmula Polinómica</div>
+            <div class="group-sub">FORMULA</div>
+          </div>
+          <span class="group-badge" id="badge-FORMULA">0 archivos</span>
+        </div>
+        <div class="drop-zone" id="zone-FORMULA">
+          <div class="drop-icon">+</div>
+          <div class="drop-text">Soltar archivos aquí</div>
+          <div class="drop-hint">PDF · DOCX · XLSX</div>
+        </div>
+        <ul class="file-list" id="files-FORMULA"></ul>
+        <div class="group-status" id="status-FORMULA"></div>
+      </div>
+
+      <div class="group-card" data-grupo="CALCULO">
+        <div class="group-header">
+          <span class="group-icon">MC</span>
+          <div>
+            <div class="group-label">Memorias de Cálculo</div>
+            <div class="group-sub">CALCULO</div>
+          </div>
+          <span class="group-badge" id="badge-CALCULO">0 archivos</span>
+        </div>
+        <div class="drop-zone" id="zone-CALCULO">
+          <div class="drop-icon">+</div>
+          <div class="drop-text">Soltar archivos aquí</div>
+          <div class="drop-hint">PDF · DOCX · XLSX</div>
+        </div>
+        <ul class="file-list" id="files-CALCULO"></ul>
+        <div class="group-status" id="status-CALCULO"></div>
+      </div>
+
+      <div class="group-card" data-grupo="CRONOGRAMA">
+        <div class="group-header">
+          <span class="group-icon">CR</span>
+          <div>
+            <div class="group-label">Cronogramas</div>
+            <div class="group-sub">CRONOGRAMA</div>
+          </div>
+          <span class="group-badge" id="badge-CRONOGRAMA">0 archivos</span>
+        </div>
+        <div class="drop-zone" id="zone-CRONOGRAMA">
+          <div class="drop-icon">+</div>
+          <div class="drop-text">Soltar archivos aquí</div>
+          <div class="drop-hint">PDF · DOCX · XLSX</div>
+        </div>
+        <ul class="file-list" id="files-CRONOGRAMA"></ul>
+        <div class="group-status" id="status-CRONOGRAMA"></div>
+      </div>
+
+      <div class="group-card" data-grupo="OTROS">
+        <div class="group-header">
+          <span class="group-icon">OT</span>
+          <div>
+            <div class="group-label">Docs. Complementarios ET</div>
+            <div class="group-sub">OTROS — Informes técnicos, compatibilidades, viabilidad</div>
+          </div>
+          <span class="group-badge" id="badge-OTROS">0 archivos</span>
+        </div>
+        <div class="drop-zone" id="zone-OTROS">
+          <div class="drop-icon">+</div>
+          <div class="drop-text">Soltar archivos aquí</div>
+          <div class="drop-hint">PDF · DOCX · XLSX</div>
+        </div>
+        <ul class="file-list" id="files-OTROS"></ul>
+        <div class="group-status" id="status-OTROS"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── Acción principal ── -->
+  <div class="action-bar">
+    <button id="btn-analyze" class="btn-primary" onclick="startAnalysis()" disabled>
+      Analizar Expediente
+    </button>
+    <div id="tipo-required-msg" class="tipo-required-msg">⚠️ Seleccione el tipo de obra antes de continuar</div>
+    <div id="global-status" class="global-status hidden"></div>
+  </div>
+
+  <!-- ── Resultados ── -->
+  <section id="sec-results" class="hidden">
+
+    <!-- Ficha de Identificación del Proyecto -->
+    <div class="card hidden" id="sec-ficha">
+      <h2 class="card-title">Ficha de Identificación del Proyecto</h2>
+      <div id="ficha-content"></div>
+    </div>
+
+    <!-- Resumen ejecutivo -->
+    <div class="card" id="sec-resumen">
+      <h2 class="card-title">Resumen Ejecutivo</h2>
+      <div id="resumen-content"></div>
+    </div>
+
+    <!-- Dictamen -->
+    <div id="verdict-box" class="verdict-box">
+      <div class="verdict-label">DICTAMEN FINAL</div>
+      <div id="verdict-text" class="verdict-text"></div>
+      <div id="verdict-justif" class="verdict-justif"></div>
+    </div>
+
+    <!-- Estadísticas -->
+    <div class="stats-bar" id="stats-bar"></div>
+
+    <!-- Hallazgos por grupo -->
+    <div class="card">
+      <h2 class="card-title">Hallazgos por Grupo de Documentos</h2>
+      <div id="group-results"></div>
+    </div>
+
+    <!-- Inconsistencias cruzadas -->
+    <div class="card hidden" id="sec-cruzadas">
+      <h2 class="card-title">Inconsistencias Cruzadas entre Grupos</h2>
+      <div id="cruzadas-list"></div>
+    </div>
+
+    <!-- Exportar -->
+    <div class="action-bar">
+      <button id="btn-export" class="btn-export" onclick="exportWord()">
+        Exportar Informe Word (.docx)
+      </button>
+      <button class="btn-secondary" onclick="resetApp()">Nueva Revisión</button>
+    </div>
+
+  </section>
+
+
+  </div><!-- /panel-et -->
+
+  <!-- ── Panel: Revisor Bases ── -->
+  <div id="panel-bases" class="tab-panel hidden">
+
+    <!-- ── Tipo de Obra (Bases) ── -->
+    <section class="card" id="sec-tipo-bases">
+      <h2 class="card-title">Tipo de Obra</h2>
+      <p class="card-hint">Selecciona el tipo de obra para aplicar el marco normativo técnico correspondiente al revisar el ET referencial.</p>
+      <div class="tipo-grid">
+        <button class="tipo-btn tipo-btn-b" data-tipo="areas_verdes" onclick="selectTipoBase('areas_verdes')">
+          <span class="tipo-icono t-av">AV</span>
+          <div class="tipo-info">
+            <div class="tipo-nombre">Áreas Verdes y Plazas</div>
+            <div class="tipo-normas">RNE CE.030 · A.120 · NTP 900.058</div>
+          </div>
+        </button>
+        <button class="tipo-btn tipo-btn-b" data-tipo="vial" onclick="selectTipoBase('vial')">
+          <span class="tipo-icono t-vi">VI</span>
+          <div class="tipo-info">
+            <div class="tipo-nombre">Pavimentación y Vías</div>
+            <div class="tipo-normas">DG-2018 · EG-2013 · CE.010</div>
+          </div>
+        </button>
+        <button class="tipo-btn tipo-btn-b" data-tipo="saneamiento" onclick="selectTipoBase('saneamiento')">
+          <span class="tipo-icono t-sa">SA</span>
+          <div class="tipo-info">
+            <div class="tipo-nombre">Saneamiento (Agua y Alcantarillado)</div>
+            <div class="tipo-normas">OS.010 · OS.050 · OS.070 · OS.090</div>
+          </div>
+        </button>
+        <button class="tipo-btn tipo-btn-b" data-tipo="edificaciones" onclick="selectTipoBase('edificaciones')">
+          <span class="tipo-icono t-ed">ED</span>
+          <div class="tipo-info">
+            <div class="tipo-nombre">Edificaciones (Colegios, Postas, Locales)</div>
+            <div class="tipo-normas">E.020 · E.030 · E.060 · A.040</div>
+          </div>
+        </button>
+        <button class="tipo-btn tipo-btn-b" data-tipo="electrico" onclick="selectTipoBase('electrico')">
+          <span class="tipo-icono t-el">EL</span>
+          <div class="tipo-info">
+            <div class="tipo-nombre">Eléctrico (Redes MT/BT, Alumbrado)</div>
+            <div class="tipo-normas">CNE · DGE · R.M. 175-2008-MEM</div>
+          </div>
+        </button>
+        <button class="tipo-btn tipo-btn-b" data-tipo="otro" onclick="selectTipoBase('otro')">
+          <span class="tipo-icono t-ot">OT</span>
+          <div class="tipo-info">
+            <div class="tipo-nombre">Otro (Genérico)</div>
+            <div class="tipo-normas">Directiva 003-2025-OECE-CD · Ley 32069</div>
+          </div>
+        </button>
+      </div>
+      <div class="tipo-selected-bar" id="bases-tipo-bar">
+        <span class="tipo-selected-lbl">Tipo seleccionado:</span>
+        <span id="bases-tipo-label">Selecciona el tipo de obra</span>
+        <span id="bases-tipo-normas" class="tipo-selected-normas"></span>
+      </div>
+    </section>
+
+    <!-- Información del proceso -->
+    <section class="card" id="sec-proceso-bases">
+      <h2 class="card-title">Información del Proceso</h2>
+      <p class="card-hint">Ingresa los datos del proceso de licitación antes de cargar los documentos.</p>
+      <div class="project-fields">
+        <div class="field">
+          <label for="proceso-bases">Nombre / N° del Proceso</label>
+          <input type="text" id="proceso-bases" placeholder="Ej: LP-001-2025-MDS — Mejoramiento Plaza Principal de Santiago">
+        </div>
+        <div class="field">
+          <label for="entidad-bases">Entidad Convocante</label>
+          <input type="text" id="entidad-bases" placeholder="Ej: Municipalidad Distrital de Santiago">
+        </div>
+        <div class="field">
+          <label for="valor-bases">Valor Referencial</label>
+          <input type="text" id="valor-bases" placeholder="Ej: S/ 1,250,000.00 con IGV">
+        </div>
+      </div>
+    </section>
+
+    <!-- Grupos de documentos de bases -->
+    <section class="card" id="sec-docs-bases">
+      <h2 class="card-title">Documentos de las Bases de Licitación</h2>
+      <p class="card-hint">Arrastra archivos PDF, DOCX o XLSX a cada grupo, o haz clic para seleccionar.</p>
+
+      <div class="groups-grid">
+
+        <!-- ── Sección: Bases del Proceso ── -->
+        <div class="et-section-header">
+          <span class="et-section-icon" style="background:#1e40af;">BP</span>
+          <div>
+            <div class="et-section-title">Bases del Proceso</div>
+            <div class="et-section-sub">Bases de licitación, convocatoria, absolución de consultas y estudio de mercado</div>
+          </div>
+        </div>
+
+        <div class="group-card bases-card" data-grupo="COMPL_BASES">
+          <div class="group-header">
+            <span class="group-icon compl-bases">DC</span>
+            <div>
+              <div class="group-label">Bases del Proceso y Complementarios</div>
+              <div class="group-sub">COMPL_BASES — Bases, convocatoria, absolución, adendas, bases integradas</div>
+            </div>
+            <span class="group-badge" id="badge-b-COMPL_BASES">0 archivos</span>
+          </div>
+          <div class="drop-zone" id="zone-b-COMPL_BASES">
+            <div class="drop-icon">+</div>
+            <div class="drop-text">Bases, convocatoria, absolución, adendas, bases integradas</div>
+            <div class="drop-hint">PDF · DOCX · XLSX</div>
+          </div>
+          <ul class="file-list" id="files-b-COMPL_BASES"></ul>
+          <div class="group-status" id="status-b-COMPL_BASES"></div>
+          <button class="btn-solo-bases" id="btn-solo-bases" onclick="analyzeSoloBases()" title="Analiza solo las bases con PROMPT 2 OSCE — sin cruzar con el ET">
+            &#9654; Analizar solo Bases (PROMPT 2)
+          </button>
+          <div id="solo-bases-status" class="solo-bases-status hidden"></div>
+        </div>
+
+        <!-- Resultado "Analizar solo Bases" -->
+        <div id="sec-solo-bases-result" class="solo-bases-result hidden">
+          <div class="solo-bases-result-header">
+            <span style="font-weight:700;color:#1e40af;">Análisis directo de Bases (PROMPT 2 OSCE)</span>
+            <button class="btn-solo-close" onclick="document.getElementById('sec-solo-bases-result').classList.add('hidden')">&#x2715;</button>
+          </div>
+          <div id="solo-bases-resumen" class="solo-bases-resumen"></div>
+          <div id="solo-bases-hallazgos"></div>
+          <div class="solo-bases-export-bar">
+            <button id="btn-export-solo-bases" class="btn-export" onclick="exportSoloBasesWord()">
+              &#8659; Descargar Informe Word (.docx)
+            </button>
+          </div>
+        </div>
+
+        <div class="group-card bases-card" data-grupo="MERCADO">
+          <div class="group-header">
+            <span class="group-icon mercado">EM</span>
+            <div>
+              <div class="group-label">Estudio de Mercado</div>
+              <div class="group-sub">MERCADO — Cotizaciones, valor referencial</div>
+            </div>
+            <span class="group-badge" id="badge-b-MERCADO">0 archivos</span>
+          </div>
+          <div class="drop-zone" id="zone-b-MERCADO">
+            <div class="drop-icon">+</div>
+            <div class="drop-text">Estudio de mercado y cotizaciones</div>
+            <div class="drop-hint">PDF · DOCX · XLSX</div>
+          </div>
+          <ul class="file-list" id="files-b-MERCADO"></ul>
+          <div class="group-status" id="status-b-MERCADO"></div>
+        </div>
+
+        <!-- ── Sección: Expediente Técnico Referencial ── -->
+        <div class="et-section-header">
+          <span class="et-section-icon">ET</span>
+          <div>
+            <div class="et-section-title">Expediente Técnico Referencial</div>
+            <div class="et-section-sub">Documentos del ET adjunto a las bases — se cruzan con Documentos Complementarios para detectar inconsistencias</div>
+          </div>
+        </div>
+
+        <div class="group-card et-card" data-grupo="ET_RESUMEN">
+          <div class="group-header">
+            <span class="group-icon et-resumen">RS</span>
+            <div>
+              <div class="group-label">Resumen del Expediente</div>
+              <div class="group-sub">ET_RESUMEN — Carátula, datos de identificación del proyecto</div>
+            </div>
+            <span class="group-badge" id="badge-b-ET_RESUMEN">0 archivos</span>
+          </div>
+          <div class="drop-zone" id="zone-b-ET_RESUMEN">
+            <div class="drop-icon">+</div>
+            <div class="drop-text">Resumen o carátula del ET referencial</div>
+            <div class="drop-hint">PDF · DOCX · XLSX</div>
+          </div>
+          <ul class="file-list" id="files-b-ET_RESUMEN"></ul>
+          <div class="group-status" id="status-b-ET_RESUMEN"></div>
+        </div>
+
+        <div class="group-card et-card" data-grupo="ET_EETT">
+          <div class="group-header">
+            <span class="group-icon et-eett">EE</span>
+            <div>
+              <div class="group-label">Especificaciones Técnicas</div>
+              <div class="group-sub">ET_EETT — Especificaciones restrictivas y coherencia</div>
+            </div>
+            <span class="group-badge" id="badge-b-ET_EETT">0 archivos</span>
+          </div>
+          <div class="drop-zone" id="zone-b-ET_EETT">
+            <div class="drop-icon">+</div>
+            <div class="drop-text">Especificaciones técnicas del ET referencial</div>
+            <div class="drop-hint">PDF · DOCX · XLSX</div>
+          </div>
+          <ul class="file-list" id="files-b-ET_EETT"></ul>
+          <div class="group-status" id="status-b-ET_EETT"></div>
+        </div>
+
+        <div class="group-card et-card" data-grupo="ET_MEMORIA">
+          <div class="group-header">
+            <span class="group-icon et-memoria">MD</span>
+            <div>
+              <div class="group-label">Memoria Descriptiva</div>
+              <div class="group-sub">ET_MEMORIA — Alcance, plazo, modalidad</div>
+            </div>
+            <span class="group-badge" id="badge-b-ET_MEMORIA">0 archivos</span>
+          </div>
+          <div class="drop-zone" id="zone-b-ET_MEMORIA">
+            <div class="drop-icon">+</div>
+            <div class="drop-text">Memoria descriptiva del ET referencial</div>
+            <div class="drop-hint">PDF · DOCX · XLSX</div>
+          </div>
+          <ul class="file-list" id="files-b-ET_MEMORIA"></ul>
+          <div class="group-status" id="status-b-ET_MEMORIA"></div>
+        </div>
+
+        <div class="group-card et-card" data-grupo="ET_PRESUPUESTO">
+          <div class="group-header">
+            <span class="group-icon et-presupuesto">PR</span>
+            <div>
+              <div class="group-label">Presupuesto y APUs</div>
+              <div class="group-sub">ET_PRESUPUESTO — Valor referencial y estructura</div>
+            </div>
+            <span class="group-badge" id="badge-b-ET_PRESUPUESTO">0 archivos</span>
+          </div>
+          <div class="drop-zone" id="zone-b-ET_PRESUPUESTO">
+            <div class="drop-icon">+</div>
+            <div class="drop-text">Presupuesto y APUs del ET referencial</div>
+            <div class="drop-hint">PDF · DOCX · XLSX</div>
+          </div>
+          <ul class="file-list" id="files-b-ET_PRESUPUESTO"></ul>
+          <div class="group-status" id="status-b-ET_PRESUPUESTO"></div>
+        </div>
+
+        <div class="group-card et-card" data-grupo="ET_METRADOS">
+          <div class="group-header">
+            <span class="group-icon et-metrados">MT</span>
+            <div>
+              <div class="group-label">Metrados</div>
+              <div class="group-sub">ET_METRADOS — Cómputo y coherencia</div>
+            </div>
+            <span class="group-badge" id="badge-b-ET_METRADOS">0 archivos</span>
+          </div>
+          <div class="drop-zone" id="zone-b-ET_METRADOS">
+            <div class="drop-icon">+</div>
+            <div class="drop-text">Planillas de metrados del ET referencial</div>
+            <div class="drop-hint">PDF · DOCX · XLSX</div>
+          </div>
+          <ul class="file-list" id="files-b-ET_METRADOS"></ul>
+          <div class="group-status" id="status-b-ET_METRADOS"></div>
+        </div>
+
+        <div class="group-card et-card" data-grupo="ET_ESTUDIOS">
+          <div class="group-header">
+            <span class="group-icon et-estudios">EI</span>
+            <div>
+              <div class="group-label">Estudios de Ingeniería</div>
+              <div class="group-sub">ET_ESTUDIOS — Topografía, suelos, hidrología, EIA</div>
+            </div>
+            <span class="group-badge" id="badge-b-ET_ESTUDIOS">0 archivos</span>
+          </div>
+          <div class="drop-zone" id="zone-b-ET_ESTUDIOS">
+            <div class="drop-icon">+</div>
+            <div class="drop-text">Estudios básicos del ET referencial</div>
+            <div class="drop-hint">PDF · DOCX · XLSX</div>
+          </div>
+          <ul class="file-list" id="files-b-ET_ESTUDIOS"></ul>
+          <div class="group-status" id="status-b-ET_ESTUDIOS"></div>
+        </div>
+
+        <div class="group-card et-card" data-grupo="ET_PLANOS">
+          <div class="group-header">
+            <span class="group-icon et-planos">PL</span>
+            <div>
+              <div class="group-label">Planos</div>
+              <div class="group-sub">ET_PLANOS — Legibilidad y coherencia</div>
+            </div>
+            <span class="group-badge" id="badge-b-ET_PLANOS">0 archivos</span>
+          </div>
+          <div class="drop-zone" id="zone-b-ET_PLANOS">
+            <div class="drop-icon">+</div>
+            <div class="drop-text">Planos del ET referencial</div>
+            <div class="drop-hint">PDF · JPG · PNG</div>
+          </div>
+          <ul class="file-list" id="files-b-ET_PLANOS"></ul>
+          <div class="group-status" id="status-b-ET_PLANOS"></div>
+        </div>
+
+        <div class="group-card et-card" data-grupo="ET_FORMULA">
+          <div class="group-header">
+            <span class="group-icon et-formula">FP</span>
+            <div>
+              <div class="group-label">Fórmula Polinómica</div>
+              <div class="group-sub">ET_FORMULA — Coeficientes e índices INEI</div>
+            </div>
+            <span class="group-badge" id="badge-b-ET_FORMULA">0 archivos</span>
+          </div>
+          <div class="drop-zone" id="zone-b-ET_FORMULA">
+            <div class="drop-icon">+</div>
+            <div class="drop-text">Fórmula polinómica del ET referencial</div>
+            <div class="drop-hint">PDF · DOCX · XLSX</div>
+          </div>
+          <ul class="file-list" id="files-b-ET_FORMULA"></ul>
+          <div class="group-status" id="status-b-ET_FORMULA"></div>
+        </div>
+
+        <div class="group-card et-card" data-grupo="ET_CALCULO">
+          <div class="group-header">
+            <span class="group-icon et-calculo">MC</span>
+            <div>
+              <div class="group-label">Memorias de Cálculo</div>
+              <div class="group-sub">ET_CALCULO — Diseño y parámetros</div>
+            </div>
+            <span class="group-badge" id="badge-b-ET_CALCULO">0 archivos</span>
+          </div>
+          <div class="drop-zone" id="zone-b-ET_CALCULO">
+            <div class="drop-icon">+</div>
+            <div class="drop-text">Memorias de cálculo del ET referencial</div>
+            <div class="drop-hint">PDF · DOCX · XLSX</div>
+          </div>
+          <ul class="file-list" id="files-b-ET_CALCULO"></ul>
+          <div class="group-status" id="status-b-ET_CALCULO"></div>
+        </div>
+
+        <div class="group-card et-card" data-grupo="ET_CRONOGRAMA">
+          <div class="group-header">
+            <span class="group-icon et-cronograma">CR</span>
+            <div>
+              <div class="group-label">Cronogramas</div>
+              <div class="group-sub">ET_CRONOGRAMA — Plazo y secuencia</div>
+            </div>
+            <span class="group-badge" id="badge-b-ET_CRONOGRAMA">0 archivos</span>
+          </div>
+          <div class="drop-zone" id="zone-b-ET_CRONOGRAMA">
+            <div class="drop-icon">+</div>
+            <div class="drop-text">Cronogramas del ET referencial</div>
+            <div class="drop-hint">PDF · DOCX · XLSX</div>
+          </div>
+          <ul class="file-list" id="files-b-ET_CRONOGRAMA"></ul>
+          <div class="group-status" id="status-b-ET_CRONOGRAMA"></div>
+        </div>
+
+        <div class="group-card et-card" data-grupo="ET_COMPL_ET">
+          <div class="group-header">
+            <span class="group-icon et-compl-et">DC</span>
+            <div>
+              <div class="group-label">Complementarios del ET</div>
+              <div class="group-sub">ET_COMPL_ET — Panel fotográfico, CIRA, licencias, viabilidad</div>
+            </div>
+            <span class="group-badge" id="badge-b-ET_COMPL_ET">0 archivos</span>
+          </div>
+          <div class="drop-zone" id="zone-b-ET_COMPL_ET">
+            <div class="drop-icon">+</div>
+            <div class="drop-text">Documentos complementarios del ET referencial</div>
+            <div class="drop-hint">PDF · DOCX · XLSX</div>
+          </div>
+          <ul class="file-list" id="files-b-ET_COMPL_ET"></ul>
+          <div class="group-status" id="status-b-ET_COMPL_ET"></div>
+        </div>
+
+        <!-- ET vs Bases — Grupo 4 (activación automática) -->
+        <div class="et-section-header">
+          <span class="et-section-icon" style="background:#7c3aed;">&#9654;</span>
+          <div>
+            <div class="et-section-title">Cruce ET vs Bases</div>
+            <div class="et-section-sub" id="et-bases-hint">Carga documentos en el ET Referencial Y en Bases del Proceso/Complementarios para activar el análisis de consistencia</div>
+          </div>
+        </div>
+
+        <div class="group-card et-bases-card et-bases-inactive" data-grupo="ET_BASES" id="card-ET_BASES">
+          <div class="group-header">
+            <span class="group-icon" style="background:#7c3aed;color:#fff;font-size:10px;font-weight:700;">EVB</span>
+            <div>
+              <div class="group-label">ET vs Bases — Dictamen de Consistencia</div>
+              <div class="group-sub">ET_BASES — Activación automática · No requiere archivos</div>
+            </div>
+            <span class="group-badge" id="badge-b-ET_BASES" style="background:#ede9fe;color:#7c3aed;">automático</span>
+          </div>
+          <div cla
+          ss="et-bases-info" id="et-bases-info">
+            <div class="et-bases-info-icon">&#9654;</div>
+            <div>
+              <div style="font-weight:600;font-size:13px;color:#5b21b6;">PROMPT 4 — Expediente vs Bases</div>
+              <div style="font-size:12px;color:#6b7280;margin-top:4px;">Cruza ET contra bases: valor referencial vs presupuesto · plazo vs cronograma · EETT vs exigencias · requisitos vs objeto. Emite dictamen: conforme / requiere corrección / no recomendable.</div>
+            </div>
+          </div>
+          <div class="group-status" id="status-b-ET_BASES"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Botón de análisis -->
+    <div class="action-bar">
+      <button id="btn-analyze-bases" class="btn-primary" onclick="startBasesAnalysis()" disabled>
+        Revisar Bases de Licitación
+      </button>
+      <div id="tipo-required-msg-bases" class="tipo-required-msg">⚠️ Seleccione el tipo de obra antes de continuar</div>
+      <div id="global-status-bases" class="global-status hidden"></div>
+    </div>
+
+    <!-- Resultados Bases -->
+    <section id="sec-results-bases" class="hidden">
+
+      <div class="card" id="sec-resumen-bases">
+        <h2 class="card-title">Resumen Ejecutivo</h2>
+        <div id="resumen-content-bases"></div>
+      </div>
+
+      <div id="verdict-box-bases" class="verdict-box">
+        <div class="verdict-label">DICTAMEN DE BASES</div>
+        <div id="verdict-text-bases" class="verdict-text"></div>
+        <div id="verdict-justif-bases" class="verdict-justif"></div>
+      </div>
+
+      <div class="stats-bar" id="stats-bar-bases"></div>
+
+      <div class="card">
+        <h2 class="card-title">Observaciones por Grupo de Documentos</h2>
+        <div id="group-results-bases"></div>
+      </div>
+
+      <div class="action-bar">
+        <button id="btn-export-bases" class="btn-export" onclick="exportBasesWord()">
+          Exportar Informe Word (.docx)
+        </button>
+        <button class="btn-secondary" onclick="resetBases()">Nueva Revisión</button>
+      </div>
+
+    </section>
+
+  </div><!-- /panel-bases -->
+
+  <!-- === Panel: Compatibilidad de Obra === -->
+  <div id="panel-compatibilidad" class="tab-panel hidden">
+
+    <!-- ── Tipo de Obra (Compatibilidad) ── -->
+    <section class="card" id="sec-tipo-comp">
+      <h2 class="card-title">Tipo de Obra</h2>
+      <p class="card-hint">Selecciona el tipo de obra para aplicar el enfoque técnico del Ingeniero de Oficina Técnica.</p>
+      <div class="tipo-grid">
+        <button class="tipo-btn tipo-btn-c" data-tipo="areas_verdes" onclick="selectTipoComp('areas_verdes')">
+          <span class="tipo-icono t-av">AV</span>
+          <div class="tipo-info">
+            <div class="tipo-nombre">Áreas Verdes y Plazas</div>
+            <div class="tipo-normas">RNE CE.030 · A.120 · NTP 900.058</div>
+          </div>
+        </button>
+        <button class="tipo-btn tipo-btn-c" data-tipo="vial" onclick="selectTipoComp('vial')">
+          <span class="tipo-icono t-vi">VI</span>
+          <div class="tipo-info">
+            <div class="tipo-nombre">Pavimentación y Vías</div>
+            <div class="tipo-normas">DG-2018 · EG-2013 · CE.010</div>
+          </div>
+        </button>
+        <button class="tipo-btn tipo-btn-c" data-tipo="saneamiento" onclick="selectTipoComp('saneamiento')">
+          <span class="tipo-icono t-sa">SA</span>
+          <div class="tipo-info">
+            <div class="tipo-nombre">Saneamiento (Agua y Alcantarillado)</div>
+            <div class="tipo-normas">OS.010 · OS.050 · OS.070 · OS.090</div>
+          </div>
+        </button>
+        <button class="tipo-btn tipo-btn-c" data-tipo="edificaciones" onclick="selectTipoComp('edificaciones')">
+          <span class="tipo-icono t-ed">ED</span>
+          <div class="tipo-info">
+            <div class="tipo-nombre">Edificaciones (Colegios, Postas, Locales)</div>
+            <div class="tipo-normas">E.020 · E.030 · E.060 · A.040</div>
+          </div>
+        </button>
+        <button class="tipo-btn tipo-btn-c" data-tipo="electrico" onclick="selectTipoComp('electrico')">
+          <span class="tipo-icono t-el">EL</span>
+          <div class="tipo-info">
+            <div class="tipo-nombre">Eléctrico (Redes MT/BT, Alumbrado)</div>
+            <div class="tipo-normas">CNE · DGE · R.M. 175-2008-MEM</div>
+          </div>
+        </button>
+        <button class="tipo-btn tipo-btn-c" data-tipo="otro" onclick="selectTipoComp('otro')">
+          <span class="tipo-icono t-ot">OT</span>
+          <div class="tipo-info">
+            <div class="tipo-nombre">Otro (Genérico)</div>
+            <div class="tipo-normas">Directiva 007-2025-OECE-CD · Ley 32069</div>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ── Información del Proyecto (Compatibilidad) ── -->
+    <section class="card" id="sec-info-comp">
+      <h2 class="card-title">Información del Proyecto (Oficina Técnica)</h2>
+      <div class="project-fields">
+        <div class="field">
+          <label for="proyecto-comp">Nombre del Proyecto</label>
+          <input type="text" id="proyecto-comp" placeholder="Ej: Mejoramiento de la Plaza Principal del distrito de Santiago">
+        </div>
+        <div class="field">
+          <label for="ubicacion-comp">Ubicación</label>
+          <input type="text" id="ubicacion-comp" placeholder="Ej: Santiago, Ica, Ica">
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Grupos de Documentos (Compatibilidad) ── -->
+    <section class="card" id="sec-docs-comp">
+      <h2 class="card-title">Documentos para Análisis de Compatibilidad</h2>
+      <p class="card-hint">Arrastra archivos PDF, DOCX o XLSX a cada grupo para cruzarlos y detectar incompatibilidades.</p>
+
+      <div class="groups-grid">
+
+        <div class="group-card comp-card" data-grupo="RESUMEN_ET">
+          <div class="group-header">
+            <span class="group-icon resumen">RE</span>
+            <div>
+              <div class="group-label">Resumen del Expediente</div>
+              <div class="group-sub">RESUMEN_ET — Identificación</div>
+            </div>
+            <span class="group-badge" id="badge-c-RESUMEN_ET">0 archivos</span>
+          </div>
+          <div class="drop-zone" id="zone-c-RESUMEN_ET">
+            <div class="drop-icon">+</div>
+            <div class="drop-text">Soltar archivos aquí</div>
+          </div>
+          <ul class="file-list" id="files-c-RESUMEN_ET"></ul>
+          <div class="group-status" id="status-c-RESUMEN_ET"></div>
+        </div>
+
+        <div class="group-card comp-card" data-grupo="EETT">
+          <div class="group-header">
+            <span class="group-icon">EE</span>
+            <div>
+              <div class="group-label">Especificaciones Técnicas</div>
+              <div class="group-sub">EETT</div>
+            </div>
+            <span class="group-badge" id="badge-c-EETT">0 archivos</span>
+          </div>
+          <div class="drop-zone" id="zone-c-EETT">
+            <div class="drop-icon">+</div>
+            <div class="drop-text">Soltar archivos aquí</div>
+          </div>
+          <ul class="file-list" id="files-c-EETT"></ul>
+          <div class="group-status" id="status-c-EETT"></div>
+        </div>
+
+        <div class="group-card comp-card" data-grupo="MEMORIA">
+          <div class="group-header">
+            <span class="group-icon">MD</span>
+            <div>
+              <div class="group-label">Memoria Descriptiva</div>
+              <div class="group-sub">MEMORIA</div>
+            </div>
+            <span class="group-badge" id="badge-c-MEMORIA">0 archivos</span>
+          </div>
+          <div class="drop-zone" id="zone-c-MEMORIA">
+            <div class="drop-icon">+</div>
+            <div class="drop-text">Soltar archivos aquí</div>
+          </div>
+          <ul class="file-list" id="files-c-MEMORIA"></ul>
+          <div class="group-status" id="status-c-MEMORIA"></div>
+        </div>
+
+        <div class="group-card comp-card" data-grupo="PRESUPUESTO">
+          <div class="group-header">
+            <span class="group-icon">PR</span>
+            <div>
+              <div class="group-label">Presupuesto y APUs</div>
+              <div class="group-sub">PRESUPUESTO</div>
+            </div>
+            <span class="group-badge" id="badge-c-PRESUPUESTO">0 archivos</span>
+          </div>
+          <div class="drop-zone" id="zone-c-PRESUPUESTO">
+            <div class="drop-icon">+</div>
+            <div class="drop-text">Soltar archivos aquí</div>
+          </div>
+          <ul class="file-list" id="files-c-PRESUPUESTO"></ul>
+          <div class="group-status" id="status-c-PRESUPUESTO"></div>
+        </div>
+
+        <div class="group-card comp-card" data-grupo="METRADOS">
+          <div class="group-header">
+            <span class="group-icon">MT</span>
+            <div>
+              <div class="group-label">Metrados</div>
+              <div class="group-sub">METRADOS</div>
+            </div>
+            <span class="group-badge" id="badge-c-METRADOS">0 archivos</span>
+          </div>
+          <div class="drop-zone" id="zone-c-METRADOS">
+            <div class="drop-icon">+</div>
+            <div class="drop-text">Soltar archivos aquí</div>
+          </div>
+          <ul class="file-list" id="files-c-METRADOS"></ul>
+          <div class="group-status" id="status-c-METRADOS"></div>
+        </div>
+
+        <div class="group-card comp-card" data-grupo="ESTUDIOS">
+          <div class="group-header">
+            <span class="group-icon">ES</span>
+            <div>
+              <div class="group-label">Estudios de Ingeniería</div>
+              <div class="group-sub">ESTUDIOS</div>
+            </div>
+            <span class="group-badge" id="badge-c-ESTUDIOS">0 archivos</span>
+          </div>
+          <div class="drop-zone" id="zone-c-ESTUDIOS">
+            <div class="drop-icon">+</div>
+            <div class="drop-text">Soltar archivos aquí</div>
+          </div>
+          <ul class="file-list" id="files-c-ESTUDIOS"></ul>
+          <div class="group-status" id="status-c-ESTUDIOS"></div>
+        </div>
+
+        <div class="group-card comp-card" data-grupo="PLANOS">
+          <div class="group-header">
+            <span class="group-icon">PL</span>
+            <div>
+              <div class="group-label">Planos</div>
+              <div class="group-sub">PLANOS</div>
+            </div>
+            <span class="group-badge" id="badge-c-PLANOS">0 archivos</span>
+          </div>
+          <div class="drop-zone" id="zone-c-PLANOS">
+            <div class="drop-icon">+</div>
+            <div class="drop-text">Soltar archivos aquí</div>
+          </div>
+          <ul class="file-list" id="files-c-PLANOS"></ul>
+          <div class="group-status" id="status-c-PLANOS"></div>
+        </div>
+
+        <div class="group-card comp-card" data-grupo="FORMULA">
+          <div class="group-header">
+            <span class="group-icon">FP</span>
+            <div>
+              <div class="group-label">Fórmula Polinómica</div>
+              <div class="group-sub">FORMULA</div>
+            </div>
+            <span class="group-badge" id="badge-c-FORMULA">0 archivos</span>
+          </div>
+          <div class="drop-zone" id="zone-c-FORMULA">
+            <div class="drop-icon">+</div>
+            <div class="drop-text">Soltar archivos aquí</div>
+          </div>
+          <ul class="file-list" id="files-c-FORMULA"></ul>
+          <div class="group-status" id="status-c-FORMULA"></div>
+        </div>
+
+        <div class="group-card comp-card" data-grupo="CALCULO">
+          <div class="group-header">
+            <span class="group-icon">MC</span>
+            <div>
+              <div class="group-label">Memorias de Cálculo</div>
+              <div class="group-sub">CALCULO</div>
+            </div>
+            <span class="group-badge" id="badge-c-CALCULO">0 archivos</span>
+          </div>
+          <div class="drop-zone" id="zone-c-CALCULO">
+            <div class="drop-icon">+</div>
+            <div class="drop-text">Soltar archivos aquí</div>
+          </div>
+          <ul class="file-list" id="files-c-CALCULO"></ul>
+          <div class="group-status" id="status-c-CALCULO"></div>
+        </div>
+
+        <div class="group-card comp-card" data-grupo="CRONOGRAMA">
+          <div class="group-header">
+            <span class="group-icon">CR</span>
+            <div>
+              <div class="group-label">Cronogramas</div>
+              <div class="group-sub">CRONOGRAMA</div>
+            </div>
+            <span class="group-badge" id="badge-c-CRONOGRAMA">0 archivos</span>
+          </div>
+          <div class="drop-zone" id="zone-c-CRONOGRAMA">
+            <div class="drop-icon">+</div>
+            <div class="drop-text">Soltar archivos aquí</div>
+          </div>
+          <ul class="file-list" id="files-c-CRONOGRAMA"></ul>
+          <div class="group-status" id="status-c-CRONOGRAMA"></div>
+        </div>
+
+        <div class="group-card comp-card" data-grupo="OTROS">
+          <div class="group-header">
+            <span class="group-icon">OT</span>
+            <div>
+              <div class="group-label">Docs. Complementarios</div>
+              <div class="group-sub">OTROS</div>
+            </div>
+            <span class="group-badge" id="badge-c-OTROS">0 archivos</span>
+          </div>
+          <div class="drop-zone" id="zone-c-OTROS">
+            <div class="drop-icon">+</div>
+            <div class="drop-text">Soltar archivos aquí</div>
+          </div>
+          <ul class="file-list" id="files-c-OTROS"></ul>
+          <div class="group-status" id="status-c-OTROS"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── Acción principal (Compatibilidad) ── -->
+    <div class="action-bar">
+      <button id="btn-analyze-comp" class="btn-primary" onclick="startCompAnalysis()" disabled>
+        Iniciar Análisis de Compatibilidad (Ing. Senior)
+      </button>
+      <div id="tipo-required-msg-comp" class="tipo-required-msg">⚠️ Seleccione el tipo de obra antes de continuar</div>
+      <div id="global-status-comp" class="global-status hidden"></div>
+    </div>
+
+    <!-- ── Resultados Compatibilidad ── -->
+    <section id="sec-results-comp" class="hidden">
+      
+      <!-- Resumen de revisión -->
+      <div class="card">
+        <h2 class="card-title">Resumen de la Revisión de Oficina Técnica</h2>
+        <div id="resumen-content-comp"></div>
+      </div>
+      
+      <!-- Resultados por grupo (estilo acordeón) -->
+      <div class="card">
+        <h2 class="card-title">Hallazgos por Grupo de Documentos</h2>
+        <div id="group-results-comp"></div>
+      </div>
+
+      <!-- Exportar y Nuevo -->
+      <div class="action-bar">
+        <button class="btn-secondary" onclick="resetComp()">Nueva Revisión</button>
+      </div>
+    </section>
+
+  </div><!-- /panel-compatibilidad -->
+
+</main>
+
+<footer>
+  <div>REVISOR-ET v1.0 &mdash; Revisión asistida por IA. Carácter referencial. Valide con profesional colegiado.</div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

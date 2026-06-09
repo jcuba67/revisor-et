@@ -1,0 +1,40 @@
+
+REVISOR-ET listo en http://localhost:3000
+[REVISOR-ET] MAX_CHARS=60000 (texto enviado a Ollama tras capTextForAbacus: máx. 8000 palabras, inicio+fin si excede)
+[REVISOR-ET] API KEY: sk-ant-api03-ZEJcri_...
+[PDF] 76143426basesestandarlicitacionpublicaabreviadadeobras+4_20260603_041336_366.pdf: 168972 chars, 87 págs, 261.0 pal/pág — texto OK
+[analyze-bases-direct] → TEXTO A API: 49622 chars (1 doc(s), 0 imagen(es)) — sistema: PROMPT 2 OSCE
+[analyze-bases-direct] API OK — 16129 chars recibidos. Inicio: "```json
+{
+  "grupo": "BASES_PROC",
+  "hallazgos": [
+    {
+      "id": "B001",
+      "criticidad": "ALTA",
+      "tipo": "ALERTA DOCUMENTARIA",
+      ""
+[analyze-bases-direct] JSON OK — 5 hallazgos
+[PDF] 76143426basesestandarlicitacionpublicaabreviadadeobras+4_20260603_041336_366.pdf: 168972 chars, 87 págs, 261.0 pal/pág — texto OK
+[analyze-bases-direct] → TEXTO A API: 49622 chars (1 doc(s), 0 imagen(es)) — sistema: PROMPT 2 OSCE
+[analyze-bases-direct] API OK — 8956 chars recibidos. Inicio: "```json
+{
+  "grupo": "BASES_PROC",
+  "hallazgos": [
+    {
+      "id": "B001",
+      "criticidad": "ALTA",
+      "tipo": "ALERTA DOCUMENTARIA",
+      ""
+[analyze-bases-direct] JSON OK — 2 hallazgos
+[PDF] 76143426basesestandarlicitacionpublicaabreviadadeobras+4_20260603_041336_366.pdf: 168972 chars, 87 págs, 261.0 pal/pág — texto OK
+[analyze-bases-direct] → TEXTO A API: 49622 chars (1 doc(s), 0 imagen(es)) — sistema: PROMPT 2 OSCE
+[analyze-bases-direct] API OK — 22077 chars recibidos. Inicio: "```json
+{
+  "grupo": "BASES_PROC",
+  "hallazgos": [
+    {
+      "id": "B001",
+      "criticidad": "ALTA",
+      "tipo": "ALERTA DOCUMENTARIA",
+      ""
+[analyze-bases-direct] JSON OK — 5 hallazgos
